@@ -42,10 +42,20 @@ uv run python -m ai_playground.main
 
 ### `src/ai_playground/main.py`
 
+Entrypoint that delegates to the current agent (`introduce.run()`).
+
+### `src/ai_playground/agents/introduce.py`
+
+A minimal introduction to LangChain's LCEL pipeline, traced with Langfuse:
+
+1. Builds a `PromptTemplate` that asks the model to extract a name, years of experience, and a recommended role from an introductory text.
+2. Connects it to `ChatDeepSeek` (temperature `0`, `deepseek-flash` model) with the `|` operator.
+3. Invokes the chain with a Langfuse `CallbackHandler` and prints the response.
+
 ## Roadmap
 
 - [x] LangChain: prompt template + chat model chain
-- [ ] Langfuse: tracing and evaluation of chains
+- [x] Langfuse: tracing and evaluation of chains
 - [ ] LangGraph: stateful agents and workflows
 - [ ] Integration patterns: best practices for adding AI to existing software
 
