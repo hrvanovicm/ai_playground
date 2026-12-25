@@ -1,6 +1,5 @@
 from ddgs.exceptions import DDGSException
 from langchain.agents import create_agent
-from langchain.messages import HumanMessage
 from langchain.tools import tool
 from langchain_deepseek import ChatDeepSeek
 from langfuse import observe
